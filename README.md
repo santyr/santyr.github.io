@@ -15,3 +15,7 @@ Markdown is the source of truth; Jekyll renders the website. The marketplace con
 M0–M5 gates replace the old S0–S6 simulator-first delivery sequence. Retained simulator schemas, A–F contrasts and AT fixtures support testing, not automatic authorization for live experiments. No publishing action authorizes wallet access, public identity writes, human recruitment or expenditure.
 
 See [PUBLISHING.md](https://github.com/santyr/santyr.github.io/blob/main/PUBLISHING.md) for source, generated-site and deployed-site verification.
+
+## License
+
+Original project material is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), identifier `LicenseRef-MITNC-1.0`. Third-party material remains subject to its original license and attribution notices. This change does not revoke permissions granted for previously released versions.
