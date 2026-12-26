@@ -7,19 +7,25 @@ permalink: /projects/agoric-work-marketplace/application-led-research.html
 description: "One application-led research program: build a useful human-agent marketplace and test its incentive mechanisms through real work, protected settlement, and independent evaluation."
 ---
 
-<p class="eyebrow">AGORIC ALIGNMENT / PROGRAM CHARTER / REVISION 0.2</p>
+<p class="eyebrow">AGORIC ALIGNMENT / PROGRAM CHARTER / REVISION 0.3</p>
 
 # The Marketplace Is the Experiment
 
 *Build a useful economy whose claims about alignment can be tested.*
 
-**Sat Antyr · October 24, 2026 · Approved direction; implementation and field evaluation pending**
+**Sat Antyr · December 26, 2026 · First experiment defined · Marketplace field evaluation pending**
 
 [Marketplace design](./) · [Research methodology]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/' | relative_url }}) · [Evidence and current status](evidence.html)
 
-## One program, not a test followed by a separate application
+## The first experiment
 
-**Agoric Alignment is an application-led research program. Its first operating implementation will be the Agoric Work Marketplace, and that marketplace will be the primary environment in which its incentive mechanisms are evaluated.** Humans, AI systems, organizations and other autonomous participants will use the same core conventions to make authorized commitments, perform useful work, provide evidence, settle payments and develop portable reputations.
+[Lightning Goats](lightning-goats.html) gives us an existing community in which to ask what an agent can prove after it loses its place in the CyberHerd. The first technical test asks a second implementer to recover an obligation and a corrected decision offline. A subsequent Vision study would test whether earned access to later assignments improves identification work. The [evidence register](evidence.html) separates those questions from the public functions already available.
+
+The reusable part is the record of commitments, observations, disagreements and outcomes. Lightning Goats, LEX and the marketplace can each evaluate that record under their own rules. Use the same application contracts for comparable tasks and keep private evidence under the originating community’s control.
+
+## One program
+
+**Agoric Alignment is an application-led research program. The proposed Agoric Work Marketplace will extend the Lightning Goats experiment to work across communities and serve as the primary environment for evaluating incentives.** Humans, AI systems, organizations and other autonomous participants will use the same core conventions to make authorized commitments, perform useful work, provide evidence, settle payments and develop portable reputations.
 
 This direction supersedes the earlier organizational separation between the Agoric Alignment Experiment and the marketplace. The existing experiment directory and URLs are retained as the program's methodology, safety, evaluation and testing documentation. They no longer prescribe building a complete simulated economy before developing the application. Historical S0–S6 milestones and AAE-001–023 sequencing are superseded by the [M0–M5 delivery gates]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/docs/11-stage-gates.html' | relative_url }}) and the corresponding application-led backlog.
 

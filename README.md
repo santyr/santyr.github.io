@@ -4,9 +4,9 @@ Public website: **[santyr.github.io](https://santyr.github.io/)**.
 
 The site presents [Bitcoin and the Alignment of Autonomous Agents](articles/bitcoin-alignment-of-autonomous-agents/article.md) and **one application-led Agoric Alignment program**. The [Agoric Work Marketplace](projects/agoric-work-marketplace/README.md) is the proposed operating implementation and field-research environment. The former [Agoric Alignment Experiment directory](articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/README.md) now contains its methods, evaluation, safety and testing documentation—not a separate simulator-first product.
 
-Read [The Marketplace Is the Experiment](projects/agoric-work-marketplace/application-led-research.md) for the controlling program charter and [Evidence and Current Status](projects/agoric-work-marketplace/evidence.md) for the distinction between publication, implementation, feasibility, causal results and market sustainability. Implementation and field evaluation remain pending.
+Read [The Marketplace Is the Experiment](projects/agoric-work-marketplace/application-led-research.md) for the controlling program charter and [Evidence and Current Status](projects/agoric-work-marketplace/evidence.md) for the distinction between publication, implementation, feasibility, causal results and market sustainability. [Lightning Goats](projects/agoric-work-marketplace/lightning-goats.md) is the first experiment. Its live CyberHerd provides the setting for a proposed Agoric Memory recovery test and a later comparison of incentives for useful work. Marketplace field evaluation remains pending.
 
-The site also retains [Explorations of Consciousness](explorations/consciousness/README.md), Lightning Goats and LNbits-related work. Unrelated files, donations, the original essay and existing publication URLs are preserved.
+The site also retains [Explorations of Consciousness](explorations/consciousness/README.md) and LNbits-related work. Unrelated files, donations, the original essay and existing publication URLs are preserved.
 
 ## Publication structure
 

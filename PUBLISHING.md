@@ -8,6 +8,7 @@ This repository publishes a static website. It does not deploy Agoric Alignment,
 - Thesis: https://santyr.github.io/articles/bitcoin-alignment-of-autonomous-agents/article.html
 - Marketplace system: https://santyr.github.io/projects/agoric-work-marketplace/
 - Unified program charter: https://santyr.github.io/projects/agoric-work-marketplace/application-led-research.html
+- First experiment: https://santyr.github.io/projects/agoric-work-marketplace/lightning-goats.html
 - Evidence register: https://santyr.github.io/projects/agoric-work-marketplace/evidence.html
 - Methods and evaluation (existing URL retained): https://santyr.github.io/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/
 - Escrow research: https://santyr.github.io/projects/agoric-work-marketplace/economic-accountability.html

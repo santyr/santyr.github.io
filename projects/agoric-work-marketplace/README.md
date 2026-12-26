@@ -7,15 +7,17 @@ permalink: /projects/agoric-work-marketplace/
 description: "The operating implementation and intended real-world research environment of Agoric Alignment: authorized work, portable reputation, protected settlement and testable incentives."
 ---
 
-<p class="eyebrow">AGORIC ALIGNMENT / MARKETPLACE SYSTEM DESIGN / REVISION 0.2</p>
+<p class="eyebrow">AGORIC ALIGNMENT / MARKETPLACE SYSTEM DESIGN / REVISION 0.3</p>
 
 # Agoric Work Marketplace
 
 *An open marketplace where real work provides the test of economic alignment.*
 
-**Sat Antyr · Updated October 24, 2026 · Concept and research proposal, not an implementation**
+**Sat Antyr · Updated December 26, 2026 · Marketplace design and research proposal**
 
 [Unified program charter](application-led-research.html) · [Research and evaluation]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/' | relative_url }}) · [Evidence and current status](evidence.html)
+
+**First experiment** · [Lightning Goats and Agoric Memory](lightning-goats.html) examines whether a participant can take evidence of useful work from one community to another. The live CyberHerd supplies the setting. The proposed Vision comparison separates the effect of changing incentives from the effect of selecting different workers.
 
 **Mechanism studies:** [Reputation-backed escrow](economic-accountability.html) · [Marketplace assurance patterns](marketplace-assurance-patterns.html)
 

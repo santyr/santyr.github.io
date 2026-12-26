@@ -1,8 +1,14 @@
 # Agoric Alignment — Research and Evaluation
 
-**Status:** one application-led research program; implementation and field evaluation pending. **Revised October 24, 2026.** The historical `agoric-alignment-experiment` URL is retained for continuity.
+**December 26, 2026 · First experiment defined.** The CyberHerd is live. Marketplace qualification and controlled field evaluation remain pending. The historical `agoric-alignment-experiment` URL is retained for continuity.
 
 [The marketplace is the experiment]({{ '/projects/agoric-work-marketplace/application-led-research.html' | relative_url }}) · [System design]({{ '/projects/agoric-work-marketplace/' | relative_url }}) · [Evidence register]({{ '/projects/agoric-work-marketplace/evidence.html' | relative_url }}) · [Original thesis](../article.md)
+
+## First experiment · Lightning Goats
+
+[Lightning Goats and Agoric Memory]({{ '/projects/agoric-work-marketplace/lightning-goats.html' | relative_url }}) gives the program two distinct questions. Can an independent verifier reconstruct a corrected decision from portable evidence? Does the prospect of future work change how carefully a participant labels a difficult image?
+
+Use synthetic records for the recovery test. For the proposed Vision comparison, distinguish changes in who gets work from changes in how the same participants perform. Keep independent evaluation batches, newcomer access and missing outcomes visible. Record technical and behavioral results separately in the [evidence register]({{ '/projects/agoric-work-marketplace/evidence.html' | relative_url }}).
 
 ## Mission
 

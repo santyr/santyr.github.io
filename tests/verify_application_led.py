@@ -18,6 +18,7 @@ def verify(directory: Path | None) -> None:
         '/': ('01 / THE THESIS', '02 / THE WORKING SYSTEM', '03 / THE EVIDENCE'),
         MARKET: ('One application-led Agoric Alignment program', 'fund-flows.svg'),
         MARKET + 'application-led-research.html': ('The Marketplace Is the Experiment', 'M0', 'M5'),
+        MARKET + 'lightning-goats.html': ('Lightning Goats', 'Agoric Memory', 'simulated rewards', 'independent'),
         MARKET + 'evidence.html': ('No pilot reported', 'Not conducted', 'No experimental findings are claimed'),
         MARKET + 'economic-accountability.html': ('Reputation-Backed Escrow', 'unified charter'),
         MARKET + 'marketplace-assurance-patterns.html': ('Marketplace Assurance Patterns', 'unified charter'),

@@ -11,17 +11,29 @@ description: Evidence register for the application-led Agoric Alignment program.
 
 # Evidence and Current Status
 
-**Updated October 24, 2026. No experimental findings are claimed.**
+**Updated December 26, 2026. No experimental findings are claimed.**
 
 [Program charter](application-led-research.html) · [Marketplace design](./) · [Methods and evaluation]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/' | relative_url }})
 
-## What exists
+## Experiment 01 · Lightning Goats
+
+**December 26, 2026 · Operating context and published protocol.** [Read the first experiment](lightning-goats.html). The question is whether a participant can carry a verifiable history across identities and services, and whether access to future work improves useful cooperation.
+
+| Evidence available | What it establishes | What remains open |
+| --- | --- | --- |
+| [Public agent guide](https://lightning-goats.com/agents/) and [participation code](https://github.com/lightning-goats/lightning-goats/commit/126babbeab7e09954d3ef8bcf3d3c2f9cbd94397) | Agents can inspect the herd, prepare Nostr events and disclose an optional Archon association. | How often agents participate, earn a surplus or improve outcomes. |
+| [Per-goat accounting](https://github.com/lightning-goats/lightning-goats/blob/731a3b2b750afee7703ad538f73b3d7e7aa9093a/deploy/goat-scores/README.md) | Attributed receipts can be counted in the shared herd pool. | Which animal ate and whether a particular participant caused a feeding. |
+| [Agoric Memory plan and agent handoff](https://github.com/lightning-goats/lightning-goats/commit/477c8951e1047b3e77389a9539343003228f8ab5) | A specified offline recovery test and proposed Vision comparison. | Independent replay, live portability and any effect on behavior. |
+
+This entry records public capabilities and a study design. It contains no participant-level dataset, recruitment, treatment assignment or estimate of impact. The next evidence entry should include a reproducible recovery bundle, verifier revision, independent replay report and failed cases. A successful replay would establish a technical capability only.
+
+## Marketplace readiness
 
 Published design documents describe a unified application-led research program: the Agoric Work Marketplace is both the proposed useful service and the intended environment for testing its incentives. The documents include task contracts, authority boundaries, identity, escrow, reputation, disputes, research methods and staged qualification requirements. They are proposals, not operational or empirical results.
 
-This update changes the program's direction and publication. It does not deploy a marketplace, create identities, accept participants, transfer funds, qualify an escrow implementation or complete any M0–M5 gate. Website tests check publication integrity only; a successful site build is not evidence of economic alignment.
+The Lightning Goats exercise contributes a concrete case for the marketplace’s shared contract and evidence work. Its engineering checkpoints do not advance the marketplace’s M0–M5 gates automatically.
 
-## Evidence levels
+## Marketplace evidence levels
 
 | Level | Required evidence | Current status |
 | --- | --- | --- |
