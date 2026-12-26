@@ -13,7 +13,7 @@ description: "The operating implementation and intended real-world research envi
 
 *An open marketplace where real work provides the test of economic alignment.*
 
-**Sat Antyr · Updated December 26, 2026 · Marketplace design and research proposal**
+**Sat Antyr · Updated December 26, 2026 · Concept and research proposal, not an implementation**
 
 [Unified program charter](application-led-research.html) · [Research and evaluation]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/' | relative_url }}) · [Evidence and current status](evidence.html)
 
