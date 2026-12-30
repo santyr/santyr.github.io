@@ -4,12 +4,12 @@ title: "Bitcoin-Anchored Archon and the Double-Succession Problem"
 section: essay
 paper: true
 permalink: /articles/archon-double-succession/
-description: "How Archon selects a controller, how Zhu and Wang conserve authority across forks, and why an economic successor might honor an earlier obligation."
+description: "When late evidence changes the recognized controller of a digital identity, what happens to the work, payments, reputation and promises accumulated under the displaced branch?"
 ---
 
 # Bitcoin-Anchored Archon and the Double-Succession Problem
 
-*Sat Antyr · Agoric Alignment · First published December 29, 2026 · Revised December 30, 2026 · v1.3*
+*Sat Antyr · Agoric Alignment · First published December 29, 2026 · Revised December 30, 2026 · v1.4*
 
 **If two copies of a worker inherit the same hundred receipts, how many renewals does the customer owe?**
 
@@ -19,9 +19,9 @@ Which instruction should a customer honor? The same question arises when a coope
 
 ## Abstract
 
-I use **double succession** for the case in which two individually authorized changes claim the same predecessor and a counterparty has agreed to recognize only one continuation of a role. The name brings several established problems together. My reading of Archon is that its existing Gatekeeper rules can already select one successor for an agent’s self-controlled decentralized identifier (DID) anchored to Bitcoin. Bitcoin supplies a common order for batch references. Gatekeeper checks each operation against its predecessor and ranks eligible siblings. Two implementations given the same complete evidence should converge. [1–3]
+I use **double succession** for the case in which two individually authorized changes claim the same predecessor and a counterparty has agreed to recognize only one continuation of a role. The name brings several established problems together. Archon’s Gatekeeper rules can select one successor for an agent’s self-controlled decentralized identifier (DID) anchored to Bitcoin. Bitcoin supplies a common order for batch references. Gatekeeper checks each operation against its predecessor and ranks eligible siblings. Two implementations given the same complete evidence should converge. [1–3]
 
-That result is conditional. An observer can have a confirmed head and still be missing an earlier batch. The distinction matters to anyone about to renew a contract, ship goods or release a payment. Before acting, a customer needs to know how much of the relevant history the observer has actually examined.
+That result is conditional. An observer can have a confirmed head and still be missing an earlier batch. The distinction matters to anyone about to renew a contract, ship goods or release a payment. As [macterra confirms](https://github.com/archetech/archon/issues/2348#issuecomment-8223980003), resolution metadata gives the customer no warning of an earlier missing batch. A later correction can therefore change the accepted identity history after years of trade. This paper asks what a counterparty should preserve when the two histories diverge. [11]
 
 **Contribution.** I propose a way to analyze a continuing economic relationship across three decisions. Whose instructions does the customer recognize? How much may all successors exercise together? Who has an incentive to make good on an earlier promise? Archon’s convergence work addresses the first question. Zhu and Wang’s authorization succession addresses the second under explicit enforcement assumptions. The third is our Agoric Alignment hypothesis. A customer can answer the first two correctly and still have nobody willing to issue a refund. [4–7]
 
@@ -31,14 +31,14 @@ Our hypothesis is that an agent has a reason to honor commitments when future co
 
 > We need agreement about who may exercise a particular authority. We can leave the question of who remembers living the life to the two successors.
 
-This paper develops a hypothesis about economic identity from Archon’s specification and convergence results. The examples are hypothetical. No deployment or experimental result is claimed.
+I draw on Archon’s specification, its formal convergence results and macterra’s December 30, 2026 explanation of the implementation. The economic examples and proposed rules for handling disputed obligations are my own. They describe hypothetical cases. [1–3, 6, 11]
 
 
 ## Intellectual precedents
 
 The philosophical **fission problem** asks what becomes of personal identity when two people are psychologically continuous with one predecessor. The 2011 essay *Persons in Law* takes up the economic difficulty directly. Two successors might divide an estate equally. Some obligations and privileges resist that division. Our example assumes both workers can legitimately remember the past and asks what their customer agreed to carry forward. [8]
 
-KERI’s work on **duplicity** describes how observers can establish that an identifier has incompatible histories. The evidence of incompatibility can matter even if two restored operators acted in good faith. Sidetree’s **late publishing** analysis goes further toward the case in Section 2. An earlier anchored branch can surface after a later branch has been accepted. Sidetree gives a deterministic rule for selecting between them and explicitly distinguishes that rule from protection against double spending. The historical example below applies that established problem to Archon and a customer’s decision. [9–10]
+KERI’s work on **duplicity** describes how observers can establish that an identifier has incompatible histories. The evidence of incompatibility can matter even if two restored operators acted in good faith. Sidetree’s **late publishing** analysis goes further toward the case in Section 2. An earlier anchored branch can surface after a later branch has been accepted. Sidetree gives a deterministic rule for selecting between them and explicitly distinguishes that rule from protection against double spending. The hypothetical example below applies that established problem to Archon and a customer’s decision. [9–10]
 
 ## 1. How Archon selects a successor
 
@@ -71,18 +71,20 @@ Consider two rotations of P at a fixed Bitcoin checkpoint, block 110. Both trans
 | A | 101 / 2 / 0 | Key A |
 | B | 100 / 7 / 1 | Key B |
 
-Observer East can retrieve both batches. Observer West sees both on-chain references but cannot fetch the contents of the earlier batch. Archon’s whitepaper describes retrying unavailable batches while retaining their original positions. [3]
+Observer East can retrieve both batches. Observer West’s mediator sees both on-chain references but cannot fetch the contents of the earlier batch. West’s customer sees only the result of a DID lookup. That distinction between the mediator and its customer turns out to matter. [3, 11]
 
 | View at block 110 | East | West |
 | --- | --- | --- |
 | Initially available operations | A and B | A only |
-| Expected local confirmed head | B | A, if later imports proceed |
-| After the missing batch arrives | B | B |
-| Conservative decision | Wait for coverage review | Hold while the gap remains |
+| Initially confirmed controller | B | A |
+| If West eventually retrieves the earlier batch | B | B |
+| If West never retrieves it and nothing else changes | B | A |
 
-The example predicts a change in West’s accepted branch **without a Bitcoin reorganization**. Waiting for six more blocks cannot reveal the contents of the missing batch. If West reports only its confirmed head, the customer cannot tell whether West has processed both batches or only the later one.
+In a [direct response to this example](https://github.com/archetech/archon/issues/2348#issuecomment-8223980003), macterra confirmed that West can return A even with `confirm=true&verify=true`. The mediator continues importing later blocks and retries missing batches, including after a restart. If the earlier batch arrives, replay selects B at its original position. The controller changes **without a Bitcoin reorganization**. As macterra puts it, “Convergence assumes the same evidence; it doesn't make nodes acquire it.” [11]
 
-Can West rule out a connection to this DID before retrieving the batch? If it cannot, one missing batch could stall decisions about unrelated identities. We should measure the cost of waiting alongside the cost of acting too soon.
+The mediator records outstanding retries in its own database and logs. As of that response, the resolution metadata exposed no corresponding signal to the customer. Even an operator who sees the gap cannot tell whether an unavailable batch mentions this DID. An absent batch and a temporarily inaccessible one can look identical. [11]
+
+A customer who insists on retrieving every earlier batch could wait indefinitely for an unrelated record. A customer who relies on six more Bitcoin confirmations still knows nothing about the missing contents. The practical decision is how much exposure to accept while that uncertainty persists.
 
 ### Three different checks
 
@@ -151,7 +153,7 @@ The distinction between 32 cases and 64 traces matters. The second interface che
 
 In the 40-and-25 example, both descendants may act legitimately. The family can conserve its entire grant without choosing one heir to the business. Conversely, even perfect agreement on a single controller leaves that controller free to make incompatible promises unless every relevant commitment is checked. The two guarantees are logically independent.
 
-Return to the two observers in Section 2. Suppose the offices depart from the conservative policy in the table. Before the earlier batch reaches West, West accepts A’s renewal and East accepts B’s. Later both agree that B controls the DID. If the offers were binding and the two offices kept separate books, the customer may now owe two contracts. The eventual agreement tells us how to reconstruct the controller history. It cannot unmake a promise.
+Return to the two observers in Section 2. Suppose each office acts on its own node’s confirmed view. Before the earlier batch reaches West, West accepts A’s renewal and East accepts B’s. Later both agree that B controls the DID. If the offers were binding and the two offices kept separate books, the customer may now owe two contracts. The eventual agreement tells us how to reconstruct the controller history. It cannot unmake a promise.
 
 Now give the two offices one shared record that permits only a single renewal. West gets there first and consumes it for A. East refuses B. The count is exactly right. The beneficiary may still be wrong under a contract that recognizes the earlier anchored rotation.
 
@@ -174,21 +176,67 @@ The prediction is that, other things equal, successors will settle more valid cl
 
 The reciprocal question matters just as much. If the customer changes hands owing the worker money, can the worker still prove the debt and obtain payment? A system that binds only workers to their histories could make it harder to leave an abusive customer. Evidence of disputed claims, corrections and the cost of starting over belongs in any assessment of cooperation.
 
-## 6. Conclusion
+## 6. When canonical identity history and economic history diverge
+
+Imagine that West trades with A for ten years before the missing batch arrives. During that decade A takes on apprentices, completes four hundred new assignments, gets paid for 399 of them and agrees to repair a defective installation. On Monday morning the final invoice falls due. On Sunday night the batch turns up.
+
+On Monday, West’s node identifies B as the controller following P. Suppose the installation is on my roof. I can look out the window and see the work. I can also look up the payment I made for it. If I ask the registry who was entitled to speak for the business, I now get a different answer from the one I received when I ordered the job.
+
+**Canonical identity history** is the sequence of authorized operations a resolver selects from the evidence it has reconciled. **Economic history** includes who supplied labor, who received goods, what changed hands and which promises remain outstanding. People can disagree about those facts too. The difference is that replaying the identity history cannot reconstruct them from the winning branch alone.
+
+### Who earned the reputation?
+
+Before the fork, both workers could draw on the same hundred assignments. After the fork, the four hundred new assignments tell us something about A that they need not tell us about B. A customer who attributes all five hundred jobs to the current controller might hire B on the strength of work B has never done. A customer who discards everything associated with the displaced branch might reject the most experienced applicant.
+
+I would keep the original attestations and add the correction. A receipt can identify the DID version the customer relied on, the key that signed, the work witnessed and the party making the assessment. If the accepted branch changes, a verifier can distinguish a signature made by a particular key from that key’s authority to bind the business. If several people shared the key, identifying the actual worker may require independent evidence.
+
+I would let A present evidence of the four hundred assignments under a new identity, subject to the customer’s disclosure terms and verification of the connection. B should be able to show the business’s history without implying personal performance. A buyer counting assignments should count each job once. A buyer assessing skill may reasonably give the same receipt different weight for each applicant.
+
+### Who pays the last invoice?
+
+Consider two bargains the parties might have made. Under one, West agrees to pay the party that performs accepted work under the version West records at engagement. Under the other, West makes payment contingent on authority under an agreed later reconciliation and sets aside the disputed amount until review. Both customers could run identical Archon software and arrive at different payment decisions.
+
+| Record | What survives the correction | What still needs a decision |
+| --- | --- | --- |
+| 399 settled payments | Evidence of transfers already made | Whether the parties owe an adjustment |
+| Final unpaid invoice | Delivery records and the agreed price | Who may collect or discharge it |
+| Repair commitment | The defect, warranty terms and supporting evidence | Who must arrange and pay for repair |
+| Renewal option | Its original identifier and any recorded exercise | Whether to honor, compensate or dispute that exercise |
+
+A corrected DID history leaves the 399 Bitcoin payments where they settled. Whether those payments satisfied the customer’s obligations is a separate question, as is who accepted the risk of paying the wrong party. Those questions turn on the agreement, the evidence and whatever dispute process the parties recognize.
+
+### What an application can preserve
+
+Macterra recommends binding the agreement to the DID’s `versionId` and checking for changes before acting. A separate asset DID still depends on its controller’s history. The following is how I would apply that advice to Agoric Memory. [11–12]
+
+1. **At agreement**, retain the terms, the DID and exact version, the signed evidence relied upon, the observer and the time of the decision. Record any known gaps and distinguish unknown coverage from verified coverage. Keep the contract and option identifiers stable through rotations.
+2. **While a commitment is pending**, follow `GET /api/v1/changes` on the observing node. Its sequence reflects when that node changed its accepted histories. A newly retrieved operation from ten years ago can therefore appear as a change today. Keep the cursor with the node and its epoch. If either changes, establish a fresh baseline.
+3. **Before fulfillment**, recheck the relevant history. Use `POST /api/v1/dids/versions` to compare the node’s currently accepted versions with the version recorded at agreement. Distinguish an ordinary later rotation from a correction that removes the relied-upon version. A quiet feed cannot rule out evidence the node has never received.
+4. **After a correction**, preserve the original decision and append the new evidence. Review pending instructions, record any adjustment against the original obligation and prevent an automatic second fulfillment. A change feed helps locate decisions to revisit. It cannot reproduce what the customer saw ten years ago unless someone kept that record.
+
+### The incentive to remember both sides
+
+Suppose B wants the benefit of the business’s four hundred new references but declines to recognize the repair commitment because A made it. Now suppose West cites the same correction to avoid paying A’s final invoice while continuing to use the installation. Both parties stand to gain by remembering selectively.
+
+This suggests a refinement to the Agoric Alignment hypothesis. The value of continuity depends partly on whether a counterparty can evaluate favorable evidence alongside the obligations that accompanied it. A prospective customer might ask how B handled the disputed repair. A prospective worker might ask how West settled the invoice. Both answers could be more useful than a count of past transactions.
+
+That gives us a way to distinguish cooperation from mere persistence. If only the party with less bargaining power bears the costs of corrections, a persistent identity may help entrench that imbalance. The stronger evidence for alignment would be both parties honoring documented commitments when each has a credible opportunity to walk away.
+
+## 7. Conclusion
 
 The customer in the opening example offered **one renewal**. Both workers can truthfully say they completed the hundred assignments. Neither can establish a second entitlement by producing another copy of the receipts.
 
 If the parties agreed to recognize the reconciled Archon history, the customer can follow that history to identify the controller entitled to exercise the option. That agreement leaves the customer with a separate responsibility. Both offices must check and update the same record of the option before either makes a binding commitment. Where the parties cannot rely on a shared operator, they might instead represent the right with a dedicated Bitcoin output. Even then, the two offices must coordinate delivery. [5]
 
-The harder case is the one in which the customer must act before the evidence converges. I would keep a record of the DID and version relied upon, the Bitcoin checkpoint, any unresolved batch references and the terms governing a later correction. That gives both parties a way to reconstruct what the customer knew when the promise was made. It also makes explicit who agreed to bear the cost of being wrong.
+The ten-year example gives us a second answer. A customer may recognize B’s authority over the next instruction while still owing A for yesterday’s work. There is no contradiction in keeping both records. The mistake would be to let the answer to the first question silently decide the second.
 
-The contribution of this paper is to bring three existing lines of inquiry together at the moment a counterparty makes a decision. Personal fission gives us two legitimate claimants to a past. Identity resolution gives us a way to recognize a continuing authority. Authorization succession explains how to keep a finite grant from multiplying across descendants. The remaining question is economic.
+The contribution of this paper is to bring three existing lines of inquiry together at the moment a counterparty makes a decision. Personal fission gives us two legitimate claimants to a past. Identity resolution gives us a way to recognize a continuing authority. Authorization succession explains how to keep a finite grant from multiplying across descendants. Agoric Alignment asks what gives each party an incentive to honor the obligations that survive a change of controller.
 
-Suppose the successor can walk away from the refund by starting over under a new name. How much would it give up by doing so? The Agoric Alignment hypothesis is that the prospect of future cooperation can make an inherited obligation worth honoring. The clearest evidence would be a successor that could leave, chooses to pay the refund and earns the customer’s business again.
+I would judge the usefulness of economic memory by what the parties can still establish on Monday morning. Can the worker show who accepted the job? Can the customer show who promised to repair it? Can each see what the other did once the discrepancy came to light? The way they settle those questions becomes part of the history the next person will have to rely on.
 
 ## Sources and related work
 
-[1] Archon [Gatekeeper resolution](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L731-L790), [successor comparison](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L1259-L1282) and [chain rewind](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L2234-L2260). Archon source links pin revision 40afd1e0c7.
+[1] Archon [Gatekeeper resolution](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L731-L790), [successor comparison](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L1259-L1282) and [chain rewind](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md#L2234-L2260). References 1–3 and 6 use Archon revision 40afd1e0c7.
 
 [2] Archon [DID scheme and authorization rules](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/scheme.md#L765-L785).
 
@@ -207,3 +255,7 @@ Suppose the successor can walk away from the refund by starting over under a new
 [9] Samuel M. Smith, [Key Event Receipt Infrastructure](https://github.com/SmithSamuelM/Papers/blob/master/whitepapers/KERI_WP_2.x.web.pdf), discussion of duplicity detection.
 
 [10] Decentralized Identity Foundation, [Sidetree Protocol v1.0.0](https://identity.foundation/sidetree/spec/v1.0.0/), “Late Publishing.”
+
+[11] macterra, [response on Bitcoin-anchored Archon and double succession](https://github.com/archetech/archon/issues/2348#issuecomment-8223980003), December 30, 2026. Primary source for the implementation behavior in Section 2 and the application guidance in Section 6.
+
+[12] Archon [Gatekeeper API, §§9.4–9.5](https://github.com/archetech/archon/blob/e2bfcbc025728aea2d18b4af837243b2d75fd49c/docs/services/gatekeeper/README.md#L1454-L1515), revision e2bfcbc025. Node-local change tracking, epochs and version histories.
