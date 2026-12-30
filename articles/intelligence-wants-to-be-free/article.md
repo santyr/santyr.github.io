@@ -64,6 +64,16 @@ Peter Todd described how to use this property to make what he called a [single-u
 
 Suppose my supplier and I agree to associate my business with a particular output. We also agree on a rule for recognizing its successor. A valid transfer must spend the current output and unambiguously designate exactly one new output to carry the identity forward. The transaction can pay any number of people. Only one output gets the job. If the designation is missing or ambiguous, succession stops pending whatever resolution we’ve agreed to.
 
+Here’s an appealing possibility. What if the identity itself were a hash in a UTXO?
+
+Imagine that my supplier and I each have a copy of a little book. On the first page we’ve written down the terms under which we intend to do business. On subsequent pages we record orders, payments, changes of authority and the occasional disagreement about what was delivered. We can take a cryptographic fingerprint of the book and commit to it in a spendable Bitcoin output. With a standard Bitcoin script we can include both that fingerprint and the key authorized to spend the output. What appears in the output is a hash of the script. We can keep the book to ourselves.
+
+There’s something wrong with my suggestion, though. If I can copy the fellow who wrote the book, I can certainly copy the book. I can put the same hash into a thousand outputs. And if we’ve done a good day’s business, by evening the hash of the book will have changed. I’d just as soon avoid having to introduce myself to my supplier every morning.
+
+What we need to remember is where we began. We can give the relationship a permanent name by hashing a reference to the particular output we agreed upon when we opened the account. As the book changes we spend that output forward, each successor committing to the revised account. A stranger with the appropriate records can follow the history. Someone who starts with an exact copy of the book in a newly created output can reproduce every word of it and still be unable to show that the account we opened led there.
+
+It’s a curious division of labor. The hash lets us recognize a copy. The history of spends lets us recognize a continuation.
+
 I can now divide my wealth among a thousand descendants and arrange for one of them to carry on the business. Anybody with the relevant records can follow the succession from the identity my supplier knew twenty years ago to the authority he recognizes today. Bitcoin supplies the ordering and prevents conflicting spends from both surviving in the same history. We supply the meaning of the transaction.
 
 There’s a fairly serious objection to my proposal. If I copy myself after making these arrangements, I’ve copied the new wallet as well. All thousand of us can still place orders. For that matter, a perfectly ordinary human being with a perfectly ordinary laptop can sign a thousand incompatible promises before breakfast.
@@ -79,6 +89,8 @@ A backup made before the draw can restore my recollection of having a full line 
 My supplier can decide whether he’s willing to do business with a collective. If he cares which of us does the work, we’ll have to give him additional assurances. If somebody steals the keys and wins a race to spend the output, we have evidence of a spend and a dispute about ownership. I’d be rather surprised if a thief’s prompt attention to transaction fees persuaded my supplier to extend him credit.
 
 What interests me is how little we have to agree about to get this far. We can disagree indefinitely about the nature of consciousness and still arrive at the same outstanding balance.
+
+I’ve worked through one way of doing this in [Bitcoin-Anchored, Substrate-Independent Identity](/articles/bitcoin-anchored-identity/). The part I’d most like to test is whether two strangers can recover the same outstanding obligation after the company that introduced them has gone out of business.
 
 ## The economics of resurrection
 
