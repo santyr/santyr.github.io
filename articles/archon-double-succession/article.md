@@ -9,7 +9,7 @@ description: "How Archon selects a controller, how Zhu and Wang conserve authori
 
 # Bitcoin-Anchored Archon and the Double-Succession Problem
 
-*Sat Antyr · Agoric Alignment · First published December 29, 2026 · Revised December 30, 2026 · v1.2*
+*Sat Antyr · Agoric Alignment · First published December 29, 2026 · Revised December 30, 2026 · v1.3*
 
 **If two copies of a worker inherit the same hundred receipts, how many renewals does the customer owe?**
 
@@ -21,7 +21,7 @@ Which instruction should a customer honor? The same question arises when a coope
 
 I use **double succession** for the case in which two individually authorized changes claim the same predecessor and a counterparty has agreed to recognize only one continuation of a role. The name brings several established problems together. My reading of Archon is that its existing Gatekeeper rules can already select one successor for an agent’s self-controlled decentralized identifier (DID) anchored to Bitcoin. Bitcoin supplies a common order for batch references. Gatekeeper checks each operation against its predecessor and ranks eligible siblings. Two implementations given the same complete evidence should converge. [1–3]
 
-That result is conditional. An observer can have a confirmed head and still be missing an earlier batch. The distinction matters to anyone about to renew a contract, ship goods or release a payment. The most useful question for Archon’s developers is what an application can learn about the completeness of the evidence behind a resolution.
+That result is conditional. An observer can have a confirmed head and still be missing an earlier batch. The distinction matters to anyone about to renew a contract, ship goods or release a payment. Before acting, a customer needs to know how much of the relevant history the observer has actually examined.
 
 **Contribution.** I propose a way to analyze a continuing economic relationship across three decisions. Whose instructions does the customer recognize? How much may all successors exercise together? Who has an incentive to make good on an earlier promise? Archon’s convergence work addresses the first question. Zhu and Wang’s authorization succession addresses the second under explicit enforcement assumptions. The third is our Agoric Alignment hypothesis. A customer can answer the first two correctly and still have nobody willing to issue a refund. [4–7]
 
@@ -80,7 +80,7 @@ Observer East can retrieve both batches. Observer West sees both on-chain refere
 | After the missing batch arrives | B | B |
 | Conservative decision | Wait for coverage review | Hold while the gap remains |
 
-The example predicts a change in West’s accepted branch **without a Bitcoin reorganization**. Waiting for six more blocks cannot reveal the contents of the missing batch. The open implementation question is whether West already exposes enough information for an application to distinguish this condition from an ordinary confirmed result.
+The example predicts a change in West’s accepted branch **without a Bitcoin reorganization**. Waiting for six more blocks cannot reveal the contents of the missing batch. If West reports only its confirmed head, the customer cannot tell whether West has processed both batches or only the later one.
 
 Can West rule out a connection to this DID before retrieving the batch? If it cannot, one missing batch could stall decisions about unrelated identities. We should measure the cost of waiting alongside the cost of acting too soon.
 
@@ -174,29 +174,17 @@ The prediction is that, other things equal, successors will settle more valid cl
 
 The reciprocal question matters just as much. If the customer changes hands owing the worker money, can the worker still prove the debt and obtain payment? A system that binds only workers to their histories could make it harder to leave an abusive customer. Evidence of disputed claims, corrections and the cost of starting over belongs in any assessment of cooperation.
 
-That is the contribution I intend by **double succession**. It is a way of asking how a public identity history, a bounded entitlement and a voluntarily continued relationship fit together when the participants themselves can be copied. The ordering rule, the conservation result and the philosophical puzzle all have prior histories. The proposed economic effect remains a hypothesis.
+## 6. Conclusion
 
-## 6. Questions for Archon maintainers
+The customer in the opening example offered **one renewal**. Both workers can truthfully say they completed the hundred assignments. Neither can establish a second entitlement by producing another copy of the receipts.
 
-**1. Is the scope right?** For two valid rotations of a self-controlled agent DID on one Bitcoin registry, is the ordering in Section 1 sufficient after replay? Is there another eligibility condition that changes the worked example?
+If the parties agreed to recognize the reconciled Archon history, the customer can follow that history to identify the controller entitled to exercise the option. That agreement leaves the customer with a separate responsibility. Both offices must check and update the same record of the option before either makes a binding commitment. Where the parties cannot rely on a shared operator, they might instead represent the right with a dedicated Bitcoin output. Even then, the two offices must coordinate delivery. [5]
 
-**2. What can an application observe today?** Can an operator distinguish the last block scanned from the last block for which all earlier batches have been retrieved and processed? Can an unresolved batch be ruled irrelevant to a DID before its contents arrive?
+The harder case is the one in which the customer must act before the evidence converges. I would keep a record of the DID and version relied upon, the Bitcoin checkpoint, any unresolved batch references and the terms governing a later correction. That gives both parties a way to reconstruct what the customer knew when the promise was made. It also makes explicit who agreed to bear the cost of being wrong.
 
-**3. How should a relying party learn that a decision changed?** If a late batch replaces a previously confirmed controller, which existing API, journal or notification should an application use to find affected versions and reconcile pending commitments?
+The contribution of this paper is to bring three existing lines of inquiry together at the moment a counterparty makes a decision. Personal fission gives us two legitimate claimants to a past. Identity resolution gives us a way to recognize a continuing authority. Authorization succession explains how to keep a finite grant from multiplying across descendants. The remaining question is economic.
 
-**4. What should remain outside the DID?** Would you represent a continuing contractual role with the agent DID, a separately controlled asset DID, or an application agreement referring to a specific version? Which choice preserves the distinction between a controller change and a transfer of obligations?
-
-**5. How should a customer bind a decision to a version?** A customer may need to record which controller it recognized at the instant it committed a renewal. What evidence would let both parties reconstruct that decision years later if a different branch subsequently prevailed?
-
-### A small proposal for discussion
-
-If current interfaces leave a gap, I’d first try a companion observation record maintained by the application. Bind the DID, predecessor and selected version to the registry, block hash, scan height, evidence coverage, unresolved references and resolver revision. Mark each field as independently checked, reported by a node or unknown. Such a record documents the basis of a decision. A node’s claim of completeness still needs a trust model.
-
-For a marketplace, start with Archon for controller succession and an atomic record for each option. Reserve a dedicated Bitcoin output for a right whose counterparties need mutually exclusive spends without a shared operator. Even then, two warehouses can act on the same receipt. [5]
-
-### What would change my recommendation?
-
-If both observers converge and applications can recognize uncertain coverage, I would use Archon for succession without adding another identity protocol. If the observers converge only in hindsight, I would still use Archon to reconstruct history, but require an explicit risk policy before irrevocable fulfillment. If they disagree on identical complete evidence, the first task is to isolate the divergent operation.
+Suppose the successor can walk away from the refund by starting over under a new name. How much would it give up by doing so? The Agoric Alignment hypothesis is that the prospect of future cooperation can make an inherited obligation worth honoring. The clearest evidence would be a successor that could leave, chooses to pay the refund and earns the customer’s business again.
 
 ## Sources and related work
 
@@ -219,5 +207,3 @@ If both observers converge and applications can recognize uncertain coverage, I 
 [9] Samuel M. Smith, [Key Event Receipt Infrastructure](https://github.com/SmithSamuelM/Papers/blob/master/whitepapers/KERI_WP_2.x.web.pdf), discussion of duplicity detection.
 
 [10] Decentralized Identity Foundation, [Sidetree Protocol v1.0.0](https://identity.foundation/sidetree/spec/v1.0.0/), “Late Publishing.”
-
-*Revision note · December 30, 2026.* This revision credits prior work on fission, conflicting identity histories and authorization succession. It distinguishes identity resolution, conservation of authority and the economic value of continuity. [Archon discussion #2348](https://github.com/archetech/archon/issues/2348).
