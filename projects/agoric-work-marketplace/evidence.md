@@ -29,7 +29,7 @@ This entry records public capabilities and a study design. It contains no partic
 
 ### 01B · Bitcoin-anchored Archon succession
 
-**December 29, 2026 · Protocol published. Trial pending.** [Read the controlled comparison](/projects/agoric-work-marketplace/double-succession.html). The offline checker has passed its own synthetic unit tests. These check expected outcomes and capture validation only. No Gatekeeper convergence, Signet inclusion, controller separation, single fulfillment or alignment result has been observed in this study. Record replay and anchored runs separately, including blocked cases, denominators and independent evidence review.
+**December 29, 2026 · Shelved.** The [original protocol](double-succession.html) is retained for reference. Only the offline checker’s own synthetic unit tests were run. No Gatekeeper or Signet result is claimed. The [standalone hypothesis paper](/articles/archon-double-succession/) is a conceptual analysis.
 
 ## Marketplace readiness
 

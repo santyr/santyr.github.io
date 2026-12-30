@@ -4,7 +4,7 @@ title: "One identity, two successors"
 section: marketplace
 marketplace: true
 permalink: /projects/agoric-work-marketplace/double-succession.html
-description: "Controlled Bitcoin-anchored Archon succession study for Lightning Goats and the Agoric Work Marketplace."
+description: "Shelved proposal for a controlled Bitcoin-anchored Archon succession study for Lightning Goats and the Agoric Work Marketplace."
 ---
 
 <p class="eyebrow">AGORIC ALIGNMENT / LIGHTNING GOATS / 01B</p>
@@ -13,7 +13,7 @@ description: "Controlled Bitcoin-anchored Archon succession study for Lightning 
 
 *Controlled double-succession test · Protocol 1.0 · December 29, 2026*
 
-**Planned.** The offline schedule and comparison code are available. No Archon trial, Bitcoin anchor or field outcome is reported. This is a technical extension of the [Lightning Goats recovery study](lightning-goats.html), before any inference about incentives. It qualifies a capability for pilots that rely on it. Other M1 pilots need not depend on Bitcoin.
+**Shelved · December 29, 2026.** This page preserves the original protocol for reference. No trial is scheduled or required for a pilot. No Archon trial, Bitcoin anchor or field outcome is reported. The current discussion focuses on the [double-succession hypothesis](/articles/archon-double-succession/).
 
 ## The decision
 

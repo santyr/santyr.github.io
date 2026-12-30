@@ -10,7 +10,7 @@
 
 Use synthetic records for the recovery test. For the proposed Vision comparison, distinguish changes in who gets work from changes in how the same participants perform. Keep independent evaluation batches, newcomer access and missing outcomes visible. Record technical and behavioral results separately in the [evidence register]({{ '/projects/agoric-work-marketplace/evidence.html' | relative_url }}).
 
-[01B · Controlled double succession](/projects/agoric-work-marketplace/double-succession.html) extends the recovery study to two copies of a worker, two Bitcoin-anchored Archon rotations and one renewal. The protocol separates offline expectations, actual chain evidence and marketplace fulfillment.
+The [Archon discussion paper](/articles/archon-double-succession/) asks whether a reproducible agent can retain one recognized economic identity. The proposed double-succession extension (01B) is shelved.
 
 ## Mission
 

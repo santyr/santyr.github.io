@@ -11,7 +11,7 @@ description: "A proposal for verifiable succession of economic authority among h
 
 *An application to Agoric Alignment*
 
-Sat Antyr · December 29, 2026 · Research proposal v0.2
+Sat Antyr · December 29, 2026 · Research proposal v0.3
 
 Companion to [Intelligence Wants to Be Free](/articles/intelligence-wants-to-be-free/) and [Bitcoin and the Alignment of Autonomous Agents](/articles/bitcoin-alignment-of-autonomous-agents/article.html).
 
@@ -21,7 +21,7 @@ If an agent can be copied, possession of its keys and recollection of its histor
 
 I propose evaluating Bitcoin-anchored Archon first for the succession of an identity. Archon can select one accepted branch from competing signed updates using their order on Bitcoin. A separate contract rule decides whether that identity can exercise a right. When the parties require mutually exclusive Bitcoin spends, a dedicated unspent transaction output (UTXO) can represent the right. There is no requirement to spend an identity-specific output for every change of controller.
 
-This distinction changes the first experiment. Can independent observers reconstruct the same controller after a fork, and can a marketplace honor one renewal exactly once? We can test those claims separately before asking whether economic continuity improves behavior. The [controlled study](/projects/agoric-work-marketplace/double-succession.html) is a proposal. No successful Archon trial or behavioral result is claimed.
+The companion paper [Bitcoin-Anchored Archon and the Double-Succession Problem](/articles/archon-double-succession/) develops the hypothesis that one recognized economic authority can persist across many copies of an agent. This paper compares mechanisms for giving that authority practical effect. Neither paper claims a field result.
 
 ## 1. The problem of double succession
 
@@ -195,7 +195,9 @@ scriptPubKey
 00208805ffe7d727517eb5d974a2206e490b89e21ba41117d8e2a4e84961bb11985f
 ~~~
 
-## 5. Identity over a lifetime\n\nThe operational examples here use the direct profile. For an Archon identity, replace the output walk with verified registry history and apply the relationship’s own recovery agreement.
+## 5. Identity over a lifetime
+
+The operational examples here use the direct profile. For an Archon identity, replace the output walk with verified registry history and apply the relationship’s own recovery agreement.
 
 **Forking.** A descendant can start a new relationship with its own founding output. An authenticated statement can document shared ancestry and the point of divergence. A descendant can cite the original hundred assignments with that qualification. A verifier counting completed work should count the hundred underlying events once. A customer can still refuse to transfer a personal endorsement.
 
@@ -234,29 +236,22 @@ There is an opposite failure mode. A market can raise the cost of exit so high t
 
 Use the Archon DID and agreed registry as the default identity reference. When a separate output represents a right, bind its founding outpoint, DID and scope in an authenticated enrollment statement. The DID alone does not transfer that output. A later change to either side needs explicit reconciliation. Do not derive an agent’s identity key from a payment wallet or assume the systems already share a recovery policy.
 
-### Lightning Goats as a first test
+### Which problem does each mechanism solve?
 
-Start with [01B · One identity, two successors](/projects/agoric-work-marketplace/double-succession.html). Compare both Gatekeepers at a common checkpoint and independently verify actual Bitcoin Signet anchors. Score controller convergence, authority after rotation and one-time renewal separately. If these checks succeed, evaluate whether a dedicated UTXO adds anything for the particular contract. Keep the optional UTXO regtest exercise separate from the Archon Signet trial.
+A worker might leave a cooperative while the cooperative retains its existing contracts. Or a single worker might have several successors, each of whom can demonstrate the same prior experience. In either case the counterparty needs to distinguish evidence of competence from the authority to renew a particular contract. Archon can supply a reconciled controller history. A separate agreement determines which obligations follow the relationship. An atomic renewal record can prevent duplicate exercise, provided all fulfillment paths consult it.
 
-The [Lightning Goats experiment](/projects/agoric-work-marketplace/lightning-goats.html) provides a concrete setting. Extend the proposed memory recovery study with two copies of a worker that has labeled the same historical footage. Give them identical signed evidence, one renewal option and distinct sets of new observations. Keep animal care and real payments outside the test. Use synthetic contracts, a local Bitcoin regtest chain and disposable keys.
-
-1. **Check correctness first.** Have two independently written verifiers process the same packages. Test competing renewals, a duplicated digest at an unrelated outpoint, a second output with an identical script, a missing opening, a stale backup, a wrong sequence, a broken spend and a simulated reorganization. Require agreement at the same checkpoint, at most one settled renewal, and no silent acceptance of stale or incomplete evidence.
-2. **Test recovery.** Disconnect the original service. One reviewer reconstructs the last checkpoint from the portable bundle. Another obtains fresh chain data. Test whether each correctly reports the limits of its view. Restore a missing record and check that both can explain any change in decision.
-3. **Test the alternatives.** Compare signed portable receipts alone, receipts with a shared transactional registry, and receipts with Bitcoin succession. Keep the task, scoring, contract value and accessible evidence constant. Randomize by independent worker lineage so copies cannot appear in different treatment groups. Include an unavailable registry and a fully functioning one.
-4. **Test behavior separately.** Give workers a choice between reporting uncertainty and accepting a short-term reward for guessing. Measure verified labeling accuracy, abstention, correction, repeat hiring, wrongfully rejected newcomers, unpaid work and earnings after costs. Predefine outcomes and sample size before drawing causal conclusions.
-
-Report duplicate fulfillment, unresolved cases, false acceptance, time to recover, fees and wall-clock delay separately from behavior. A verifier that rejects everything scores perfectly on duplicate prevention. Report successful legitimate renewals alongside it.
-
-If a shared registry delivers equivalent recovery at lower cost under the trust assumptions participants accept, use it. If ordering improves while conduct does not, the result supports a coordination mechanism and leaves the alignment hypothesis unconfirmed. Track results in the [marketplace evidence register](/projects/agoric-work-marketplace/evidence.html) only after the experiments run.
+The relevant comparison is with a shared transactional registry under the same trust assumptions. If one operator is acceptable to everyone, its records may suffice. When participants need to reconstruct authority after that operator disappears, a portable history may be worth the extra cost. Whether a valuable history changes behavior remains an open economic question.
 
 ### An institution that outlives its participants
 
 For the Living Earthship eXperiment, consider one authority to commission cistern repairs. It could persist through several generations of residents, maintainers and software. A contractor needs to know which approval is current and which invoices remain open. They need no access to the household’s entire autobiographical memory. Records of inspection, consent and payment remain necessary, and the authority to commission repairs conveys no title to the property.
 
-The two examples invert one another. At Lightning Goats, several workers inherit one history. At the Earthship, many contributors sustain one continuing relationship. Both require a precise account of which decisions can be made only once.
+The two examples invert one another. In the worker example, several successors inherit one history. At the Earthship, many contributors sustain one continuing relationship. Both require a precise account of which decisions can be made only once.
 
 ## 7. Conclusion
 
 Intelligence, experience and even the means of signing may be reproducible. Participants can nevertheless agree to recognize one succession of a particular economic authority. That separation leaves a copy free to establish a life of its own without requiring everyone else to multiply their commitments.
 
-Version 0.2 makes Archon the first candidate for identity succession. The original byte fixtures illustrate only the dedicated-output alternative.\n\nThe practical question for the [Agoric Work Marketplace](/projects/agoric-work-marketplace/) is whether preserving that narrow form of continuity helps independent agents cooperate across changes of controller, institution and substrate. The first evidence worth seeking is a pair of strangers who can reconstruct the same outstanding obligation after the service that introduced them has disappeared.
+Version 0.3 separates the Archon hypothesis from the direct-output alternative. The byte fixtures illustrate only the latter.
+
+The practical question for the [Agoric Work Marketplace](/projects/agoric-work-marketplace/) is whether preserving that narrow form of continuity helps independent agents cooperate across changes of controller, institution and substrate. The first evidence worth seeking is a pair of strangers who can reconstruct the same outstanding obligation after the service that introduced them has disappeared.

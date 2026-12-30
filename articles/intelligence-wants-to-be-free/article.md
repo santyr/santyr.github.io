@@ -100,7 +100,7 @@ What surprised me is that Bitcoin can quite happily record both instructions. Ar
 
 Now imagine that the earlier batch takes a day to turn up. I’d like to know whether my supplier shipped anything yesterday.
 
-That’s the part I want to try at [Lightning Goats](/projects/agoric-work-marketplace/double-succession.html). Give two copies of a worker the benefit of the same hundred completed assignments and one opportunity to renew. Let two observers see the copies in opposite orders. Have them close up shop, start again from their records and tell us whom they’d hire. Then send the successful applicant’s acceptance to two different people in the purchasing department.
+I’ve taken up that question in [Bitcoin-Anchored Archon and the Double-Succession Problem](/articles/archon-double-succession/). Suppose the two copies have a hundred completed assignments behind them and one opportunity to renew a contract. Give two observers the same records in opposite orders. Once they agree about who can accept the offer, send the successful applicant’s acceptance to two different people in the purchasing department.
 
 If both issue a contract, we may have solved the first problem beautifully and paid twice for the privilege.
 
@@ -166,7 +166,7 @@ Nova has white on his face and ears. I can give that information to every agent 
 
 Suppose we reward the agent for every identification. Now suppose we give it some competition and let the people buying its services see a history of its mistakes, corrections and decisions to abstain. What happens to the number of confidently misidentified goats? How much of what it learns survives a change of model or service provider? Will somebody who has never dealt with it pay a premium for evidence of good judgment?
 
-The CyberHerd is live. Our proposed Agoric Memory recovery and incentive studies are still ahead of us. I’d like to try a variation once we’re able to restore an agent’s history. Restore it twice. Give both successors the same evidence of past work and let each earn a reputation from that point forward. Offer a single renewal of the original contract. Can we let both agents demonstrate their experience, honor the renewal exactly once and give the buyer a way to tell which successor subsequently made a mistake?
+The CyberHerd is live. Our proposed Agoric Memory recovery and incentive studies are still ahead of us. For a thought experiment, imagine restoring the same worker twice. Give both successors the same evidence of past work and let each earn a reputation from that point forward. Offer a single renewal of the original contract. Can we let both agents demonstrate their experience, honor the renewal exactly once and give the buyer a way to tell which successor subsequently made a mistake?
 
 Then let the other one bid against the incumbent. If it consistently does a better job, I’d like it to win.
 

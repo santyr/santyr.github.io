@@ -4,7 +4,7 @@
 
 ## Bitcoin-anchored succession qualification
 
-Use [Lightning Goats 01B](/projects/agoric-work-marketplace/double-succession.html) for a pilot that relies on canonical controller succession. Its isolated Gatekeepers and Bitcoin Signet mediator are a separate qualification environment. Retain the original read-only profile. Record comparator behavior, missing batch recovery and contract redemption independently. A passing client check alone cannot establish chain anchoring.
+The [double-succession hypothesis](/articles/archon-double-succession/) concerns convergence given equivalent evidence. The separate 01B trial is shelved. Preserve the read-only profile. A successful client check alone cannot establish Bitcoin anchoring or authorize fulfillment.
 
 ## Pinned baseline and provenance
 
