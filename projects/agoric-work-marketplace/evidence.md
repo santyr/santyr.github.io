@@ -11,7 +11,7 @@ description: Evidence register for the application-led Agoric Alignment program.
 
 # Evidence and Current Status
 
-**Updated December 26, 2026. No experimental findings are claimed.**
+**Updated December 29, 2026. No experimental findings are claimed.**
 
 [Program charter](application-led-research.html) · [Marketplace design](./) · [Methods and evaluation]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/' | relative_url }})
 
@@ -26,6 +26,10 @@ description: Evidence register for the application-led Agoric Alignment program.
 | [Agoric Memory plan and agent handoff](https://github.com/lightning-goats/lightning-goats/commit/477c8951e1047b3e77389a9539343003228f8ab5) | A specified offline recovery test and proposed Vision comparison. | Independent replay, live portability and any effect on behavior. |
 
 This entry records public capabilities and a study design. It contains no participant-level dataset, recruitment, treatment assignment or estimate of impact. The next evidence entry should include a reproducible recovery bundle, verifier revision, independent replay report and failed cases. A successful replay would establish a technical capability only.
+
+### 01B · Bitcoin-anchored Archon succession
+
+**December 29, 2026 · Protocol published. Trial pending.** [Read the controlled comparison](/projects/agoric-work-marketplace/double-succession.html). The offline checker has passed its own synthetic unit tests. These check expected outcomes and capture validation only. No Gatekeeper convergence, Signet inclusion, controller separation, single fulfillment or alignment result has been observed in this study. Record replay and anchored runs separately, including blocked cases, denominators and independent evidence review.
 
 ## Marketplace readiness
 

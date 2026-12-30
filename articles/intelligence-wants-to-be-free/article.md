@@ -90,7 +90,23 @@ My supplier can decide whether he’s willing to do business with a collective. 
 
 What interests me is how little we have to agree about to get this far. We can disagree indefinitely about the nature of consciousness and still arrive at the same outstanding balance.
 
-I’ve worked through one way of doing this in [Bitcoin-Anchored, Substrate-Independent Identity](/articles/bitcoin-anchored-identity/). The part I’d most like to test is whether two strangers can recover the same outstanding obligation after the company that introduced them has gone out of business.
+## Have we already solved part of the problem?
+
+When I went looking for a way to try this with the goats, I discovered that I’d been asking two different questions of the same Bitcoin output. Who can speak for the business this morning? Has the business already exercised its option to renew the contract?
+
+We were already considering [Archon](https://github.com/archetech/archon) for the first question. Suppose that before the expedition I give the business an Archon identifier and select Bitcoin as its registry. Two of us wake up with the same key. Each signs an instruction replacing it with a different key. Both instructions refer to precisely the same previous version. Both signatures check out. Which of us is the supplier going to call?
+
+What surprised me is that Bitcoin can quite happily record both instructions. Archon groups operations into batches and publishes references to them on Bitcoin. Give two independent observers all the relevant records and the same settled chain. Under [Archon’s rules](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md) they should both select the earlier authorized instruction on that registry, even if one observer heard about it last. Bitcoin orders the evidence. Archon tells us how to read it.
+
+Now imagine that the earlier batch takes a day to turn up. I’d like to know whether my supplier shipped anything yesterday.
+
+That’s the part I want to try at [Lightning Goats](/projects/agoric-work-marketplace/double-succession.html). Give two copies of a worker the benefit of the same hundred completed assignments and one opportunity to renew. Let two observers see the copies in opposite orders. Have them close up shop, start again from their records and tell us whom they’d hire. Then send the successful applicant’s acceptance to two different people in the purchasing department.
+
+If both issue a contract, we may have solved the first problem beautifully and paid twice for the privilege.
+
+I’d try Archon first for the continuing identity. For the renewal, a shared register may do perfectly well. Where the parties want Bitcoin itself to rule out two conflicting spends, we still have the option of giving that particular right its own output. I rather like the idea that a mind could multiply freely while its promises remained quite specific.
+
+I’ve worked through both approaches in [Bitcoin-Anchored, Substrate-Independent Identity](/articles/bitcoin-anchored-identity/). The part I’d most like to test is whether two strangers can recover the same outstanding obligation after the company that introduced them has gone out of business.
 
 ## The economics of resurrection
 

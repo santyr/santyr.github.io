@@ -40,6 +40,10 @@ The [Agoric Memory charter](https://github.com/lightning-goats/lightning-goats/b
 
 Nostr supplies signed observations. The proposed self-hosted Archon node supplies identity history and portable credentials, with 4tress available for independent comparison. The recipient chooses how much weight to give each issuer. A worker should be able to show that Lightning Goats paid late just as readily as Lightning Goats can show that a worker delivered late.
 
+## What happens if we restore the worker twice?
+
+[01B · One identity, two successors](/projects/agoric-work-marketplace/double-succession.html) extends the recovery test. Both workers inherit the same history. Each proposes a different controller for the same Bitcoin-anchored Archon identity. Can independent observers reconstruct one confirmed successor, and can two fulfillment workers issue just one contract renewal? The replay and Signet trials are planned. Neither changes the live CyberHerd.
+
 ## Would future work change behavior?
 
 [Lightning Goats Vision](https://github.com/lightning-goats/lightning-goats-vision) needs reliable labels for difficult frames. This lets us define useful work before deciding how to reward it. First run a replay with simulated rewards and calculate assessments without changing anyone’s access, feeding distributions or standing.

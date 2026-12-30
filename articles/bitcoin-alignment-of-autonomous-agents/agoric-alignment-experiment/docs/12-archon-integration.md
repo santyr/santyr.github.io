@@ -2,6 +2,10 @@
 
 **Revised scope, October 24, 2026:** retain [4tress](https://4tress.org/) and local Python `archon-keymaster` as the selected identity-integration path. Required adapter qualification belongs in M1 of the [application-led gates](11-stage-gates.md), not after a separate large simulator study. No connection, write or live study is claimed by this document.
 
+## Bitcoin-anchored succession qualification
+
+Use [Lightning Goats 01B](/projects/agoric-work-marketplace/double-succession.html) for a pilot that relies on canonical controller succession. Its isolated Gatekeepers and Bitcoin Signet mediator are a separate qualification environment. Retain the original read-only profile. Record comparator behavior, missing batch recovery and contract redemption independently. A passing client check alone cannot establish chain anchoring.
+
 ## Pinned baseline and provenance
 
 Preserve source revision `0a6ecf574a6a35175471a3342e30936336f37df6`, subdirectory `python/keymaster`, as the documented reproducibility baseline. Its [package metadata](https://github.com/archetech/archon/blob/0a6ecf574a6a35175471a3342e30936336f37df6/python/keymaster/pyproject.toml) declares version 0.7.0 and Python >=3.12; the [package README](https://github.com/archetech/archon/blob/0a6ecf574a6a35175471a3342e30936336f37df6/python/keymaster/README.md) describes the local CLI/library. These are historical pinned properties, not claims about the latest package or the deployed server. A reviewed upgrade needs source and dependency hashes plus renewed contract tests.

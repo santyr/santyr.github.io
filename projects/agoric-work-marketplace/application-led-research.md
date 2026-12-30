@@ -108,6 +108,8 @@ Publish null, adverse and inconclusive results as well as improvements. Release 
 
 No gate is completed by publishing its specification. All are pending. The controlling [stage-gate document]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/docs/11-stage-gates.html' | relative_url }}) supplies prerequisites and stop rules; the [coding-agent handoff]({{ '/articles/bitcoin-alignment-of-autonomous-agents/agoric-alignment-experiment/docs/18-agent-handoff.html' | relative_url }}) starts at M0.
 
+For M1 pilots that depend on Bitcoin-anchored Archon succession, use [Lightning Goats 01B](/projects/agoric-work-marketplace/double-succession.html) to qualify that specific claim. Record controller resolution and one-time contract fulfillment independently. This optional technical study does not replace the field comparison or gate unrelated pilots.
+
 ## 9. Migration of the existing work
 
 The marketplace concept, escrow analysis and assurance patterns are the system-design side of this program. The former experiment directory supplies research methods, synthetic adversarial fixtures, evidence contracts and operational constraints. Historical A–F treatments and AT attack labels remain useful sandbox references, not mandatory unprotected live arms. The older configuration/schema examples are not a complete field-study protocol and must not be relabeled as such.

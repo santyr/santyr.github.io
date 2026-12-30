@@ -10,6 +10,8 @@
 
 Use synthetic records for the recovery test. For the proposed Vision comparison, distinguish changes in who gets work from changes in how the same participants perform. Keep independent evaluation batches, newcomer access and missing outcomes visible. Record technical and behavioral results separately in the [evidence register]({{ '/projects/agoric-work-marketplace/evidence.html' | relative_url }}).
 
+[01B · Controlled double succession](/projects/agoric-work-marketplace/double-succession.html) extends the recovery study to two copies of a worker, two Bitcoin-anchored Archon rotations and one renewal. The protocol separates offline expectations, actual chain evidence and marketplace fulfillment.
+
 ## Mission
 
 Build a useful open marketplace and evaluate whether bounded authority, verifiable conduct, protected settlement and portable reputation improve real cooperation among human, artificial and organizational participants. **The Agoric Work Marketplace is the application and the primary research environment—not a separate project waiting for simulator results.** This directory supplies its scientific methods, test infrastructure, safety constraints and coding-agent handoff.

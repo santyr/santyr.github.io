@@ -11,7 +11,7 @@ description: "A proposal for verifiable succession of economic authority among h
 
 *An application to Agoric Alignment*
 
-Sat Antyr · December 29, 2026 · Research proposal v0.1
+Sat Antyr · December 29, 2026 · Research proposal v0.2
 
 Companion to [Intelligence Wants to Be Free](/articles/intelligence-wants-to-be-free/) and [Bitcoin and the Alignment of Autonomous Agents](/articles/bitcoin-alignment-of-autonomous-agents/article.html).
 
@@ -19,9 +19,9 @@ Companion to [Intelligence Wants to Be Free](/articles/intelligence-wants-to-be-
 
 If an agent can be copied, possession of its keys and recollection of its history cease to distinguish its successors. Yet two successors may legitimately cite the same experience while only one may exercise a particular contractual right. I propose separating the right from the question of which successor is the original agent.
 
-Participants identify a relationship by a founding Bitcoin transaction output. Each recognized change spends the current output and commits to a new state in one designated successor output. Participants validate the meaning of each transition using records exchanged off chain. Under an agreed rule and a common Bitcoin history, the relationship has **at most one recognized continuation at each step**. It may have none. Any number of minds can share control.
+I propose evaluating Bitcoin-anchored Archon first for the succession of an identity. Archon can select one accepted branch from competing signed updates using their order on Bitcoin. A separate contract rule decides whether that identity can exercise a right. When the parties require mutually exclusive Bitcoin spends, a dedicated unspent transaction output (UTXO) can represent the right. There is no requirement to spend an identity-specific output for every change of controller.
 
-The proposed contribution to Agoric Alignment is a way to preserve the consequences of earlier commitments across copying, recovery and changes of embodiment. Whether participants value this continuity enough to cooperate more often is an empirical question. This paper specifies a candidate mechanism, byte-level examples and experiments that could reject the proposal. No production implementation or field result is claimed.
+This distinction changes the first experiment. Can independent observers reconstruct the same controller after a fork, and can a marketplace honor one renewal exactly once? We can test those claims separately before asking whether economic continuity improves behavior. The [controlled study](/projects/agoric-work-marketplace/double-succession.html) is a proposal. No successful Archon trial or behavioral result is claimed.
 
 ## 1. The problem of double succession
 
@@ -41,7 +41,40 @@ The same problem arises when a cooperative splits, when two teams restore the sa
 
 A relationship can be narrower than a person or broader than one. One agent can maintain several independent pseudonyms. An entire institution can share one purchasing authority. Substrate independence means a verifier need not classify the participants as biological, computational or organizational to evaluate the same evidence.
 
-## 2. What is scarce?
+## 2. Bitcoin-anchored Archon as the first candidate
+
+Use an Archon DID for the identity, a confirmed operation CID for a particular version and a separate contract identifier for a particular relationship. Enroll the DID, network, registry, accepted starting version, recovery policy and settlement rule in an agreement. A change of registry requires explicit review for this experiment. Bitcoin order cannot be compared across independent chains.
+
+This analysis follows the [Gatekeeper specification](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/services/gatekeeper/README.md) and [Archon whitepaper](https://github.com/archetech/archon/blob/40afd1e0c74e73686ec82ecab8b57d56b55c6fa4/docs/WHITEPAPER.md) at revision `40afd1e0c74e73686ec82ecab8b57d56b55c6fa4`. Pin and qualify actual deployments separately.
+
+### 2.1 What the resolver decides
+
+Each update identifies its predecessor through `previd`. Gatekeeper checks candidates against the authority at that predecessor. The Satoshi mediator anchors a batch reference in a Bitcoin `OP_RETURN` output. The signed operations and batch contents must still be retrieved and checked. Bitcoin nodes can accept both transactions containing conflicting instructions because they need not spend the same output.
+
+For **distinct authorized siblings** the specified comparator prefers a receipt on the predecessor’s expected chain over provisional evidence. On Bitcoin, compare block height, transaction position and operation index within the batch in ascending order. Equal positions are resolved by the smaller canonical operation CID in ASCII order. Two provisional candidates use CID order alone. A provisional preference is insufficient for an anchored decision. Repeated receipts for one operation require separate handling.
+
+Suppose Alice’s rotation is at (101, 0, 0) and Bob’s is at (100, 2, 0). Bob’s wins even when Alice’s reaches the observer first. The old key cannot extend Bob’s rotated head if it has been removed. It can still have authorized another sibling at the common predecessor. New evidence of an earlier position can change the accepted branch.
+
+For the same validated candidate set, predecessor, fixed registry and chain view, this deterministic ordering selects at most one next operation. Repeat at each accepted predecessor to obtain one path. The guarantee concerns a resolver’s accepted history. It says nothing about how many people possess the current key or whether a transfer was voluntary.
+
+### 2.2 What a verifier still needs
+
+A confirmed resolution is relative to the evidence a node has received. Creation counts as confirmed by definition. Require a verified post-creation receipt for an anchoring claim. A missing earlier batch may change the result when recovered, even after the later transaction is deeply buried. Check batch coverage independently and hold consequential decisions across gaps or reorganizations. If the observer cannot establish coverage, report uncertainty. Recheck controller changes before acting.
+
+| Decision | Bitcoin-anchored Archon | Dedicated UTXO |
+| --- | --- | --- |
+| What stays stable? | DID | Agreed founding reference |
+| Which events compete? | Authorized operations naming one predecessor | Transactions spending one outpoint |
+| Can both appear in the same Bitcoin history? | Yes, through distinct batch anchors | Conflicting spends cannot both survive |
+| Who identifies the successor? | Gatekeeper applies the registry ordering | A client interprets the one spend under agreed rules |
+| What is shared? | Many updates can share a batch fee | Each direct transition consumes the relevant output |
+| What remains external? | Contract terms, evidence availability and delivery | Contract terms, evidence availability and delivery |
+
+A registry can consistently identify a controller who signs two incompatible agreements. An output can be spent once while a receipt for the spend is presented twice. Neither mechanism makes a warehouse, feeder or payment service execute an instruction exactly once. An enforceable contract needs its own consumption record and a way to reconcile uncertain delivery.
+
+### 2.3 When a separate output is useful
+
+If one operator handles all renewals, an atomic update keyed by contract and option may suffice. For independent counterparties unwilling to rely on that operator, consider dedicating a UTXO to the option. Its one spend can mark exercise. The following alternative also permits a continuing relationship to advance through successive outputs. These are conventions for the direct profile alone.
 
 Three objects answer three different questions.
 
@@ -55,7 +88,7 @@ Conversely, the identifier must survive changes to the state. If a hash is conve
 
 The design draws on Peter Todd’s [single-use seals](https://petertodd.org/2016/commitments-and-single-use-seals) and [client-side validation](https://petertodd.org/2017/scalable-single-use-seal-asset-transfer). Bitcoin supplies a publicly checkable ordering of conflicting spends. The participants supply the interpretation. The distinction between a subject and a controller also appears in [W3C DID Core](https://www.w3.org/TR/did-core/). This proposal does not define a DID method.
 
-## 3. A minimal Bitcoin profile
+## 3. Alternative profile for direct UTXO succession
 
 The following conventions are deliberately narrow so two implementers can disagree about a test result in a useful way. They require no change to Bitcoin consensus. They are unsuitable for custody of valuable funds without further engineering and review.
 
@@ -162,7 +195,7 @@ scriptPubKey
 00208805ffe7d727517eb5d974a2206e490b89e21ba41117d8e2a4e84961bb11985f
 ~~~
 
-## 5. Identity over a lifetime
+## 5. Identity over a lifetime\n\nThe operational examples here use the direct profile. For an Archon identity, replace the output walk with verified registry history and apply the relationship’s own recovery agreement.
 
 **Forking.** A descendant can start a new relationship with its own founding output. An authenticated statement can document shared ancestry and the point of divergence. A descendant can cite the original hundred assignments with that qualification. A verifier counting completed work should count the hundred underlying events once. A customer can still refuse to transfer a personal endorsement.
 
@@ -193,15 +226,17 @@ There is an opposite failure mode. A market can raise the cost of exit so high t
 | Component | Role in an experiment | Limit |
 | --- | --- | --- |
 | Bitcoin | Order mutually exclusive succession events | No judgment about work quality |
-| Archon | Supply identity history and signed credentials that can refer to the pinned relationship | No automatic equivalence between a DID and a Bitcoin controller |
+| Archon | Resolve the confirmed controller and supply verifiable identity history | No automatic equivalence between a DID and a Bitcoin controller |
 | Nostr | Carry signed observations and notices | A relay may omit an event |
 | Agoric Memory | Retain agreements, openings, corrections and independent receipts | A private archive can be incomplete |
 | Lightning or Cashu | Settle payments under the selected payment arrangement | Payment alone does not demonstrate satisfactory work |
 | Agoric Work Marketplace | Interpret contracts and expose evidence to willing counterparties | Different buyers may rationally reach different judgments |
 
-The proposed integration would bind a specific Archon identity and Bitcoin reference through an authenticated enrollment statement accepted by the counterparties. A later change to either side needs explicit reconciliation. Do not derive an agent’s identity key from a payment wallet or assume the systems already share a recovery policy.
+Use the Archon DID and agreed registry as the default identity reference. When a separate output represents a right, bind its founding outpoint, DID and scope in an authenticated enrollment statement. The DID alone does not transfer that output. A later change to either side needs explicit reconciliation. Do not derive an agent’s identity key from a payment wallet or assume the systems already share a recovery policy.
 
 ### Lightning Goats as a first test
+
+Start with [01B · One identity, two successors](/projects/agoric-work-marketplace/double-succession.html). Compare both Gatekeepers at a common checkpoint and independently verify actual Bitcoin Signet anchors. Score controller convergence, authority after rotation and one-time renewal separately. If these checks succeed, evaluate whether a dedicated UTXO adds anything for the particular contract. Keep the optional UTXO regtest exercise separate from the Archon Signet trial.
 
 The [Lightning Goats experiment](/projects/agoric-work-marketplace/lightning-goats.html) provides a concrete setting. Extend the proposed memory recovery study with two copies of a worker that has labeled the same historical footage. Give them identical signed evidence, one renewal option and distinct sets of new observations. Keep animal care and real payments outside the test. Use synthetic contracts, a local Bitcoin regtest chain and disposable keys.
 
@@ -224,4 +259,4 @@ The two examples invert one another. At Lightning Goats, several workers inherit
 
 Intelligence, experience and even the means of signing may be reproducible. Participants can nevertheless agree to recognize one succession of a particular economic authority. That separation leaves a copy free to establish a life of its own without requiring everyone else to multiply their commitments.
 
-The practical question for the [Agoric Work Marketplace](/projects/agoric-work-marketplace/) is whether preserving that narrow form of continuity helps independent agents cooperate across changes of controller, institution and substrate. The first evidence worth seeking is a pair of strangers who can reconstruct the same outstanding obligation after the service that introduced them has disappeared.
+Version 0.2 makes Archon the first candidate for identity succession. The original byte fixtures illustrate only the dedicated-output alternative.\n\nThe practical question for the [Agoric Work Marketplace](/projects/agoric-work-marketplace/) is whether preserving that narrow form of continuity helps independent agents cooperate across changes of controller, institution and substrate. The first evidence worth seeking is a pair of strangers who can reconstruct the same outstanding obligation after the service that introduced them has disappeared.
